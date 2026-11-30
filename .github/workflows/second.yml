@@ -7,7 +7,7 @@ jobs:
       - name: get-repo-code
         uses: actions/checkout@v4
       - name: check code
-        run: test -f indexes.html
+        run: test -f index.html
 
   check-files:
     runs-on: ubuntu-latest
