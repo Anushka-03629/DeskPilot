@@ -1,0 +1,21 @@
+name: checking
+on: push
+jobs:
+  check-file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
+      - name: check code
+        run: test -f index.html
+
+  check-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
+      - name: check code
+        run: test -f vite.config.js
+ 
+
+
