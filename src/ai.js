@@ -1,4 +1,4 @@
-import { KB, isRisky, matchIssue } from './data'
+import { isRisky, matchIssue } from './data'
 
 // Rule-based triage. Used in demo mode and as a fallback if the AI call fails.
 export function localTriage(text, tried = []) {
