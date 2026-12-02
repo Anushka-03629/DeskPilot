@@ -13,12 +13,18 @@ jobs:
           node-version: 24
           cache: npm
 
-
       - name: Install dependencies
         run: npm ci
 
       - name: Run ESLint
         run: npm run lint
-        
+
       - name: Make react build
         run: npm run build
+
+      - name: Create artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Deskpilot-build
+          path: /dist
+          retention-days: 7
