@@ -22,9 +22,12 @@ jobs:
       - name: Make react build
         run: npm run build
 
+      - name: Check build folder
+        run: ls -la       
+
       - name: Create artifact
         uses: actions/upload-artifact@v4
         with:
           name: Deskpilot-build
-          path: /dist
+          path: dist/
           retention-days: 7
