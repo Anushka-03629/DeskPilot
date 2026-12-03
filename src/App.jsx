@@ -37,7 +37,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <div className="brand"><span className="dot" />DeskPilot - Testing</div>
+        <div className="brand"><span className="dot" />DeskPilot</div>
         <nav>
           {TABS.map(([id, label]) => (
             <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
