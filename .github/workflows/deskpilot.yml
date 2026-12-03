@@ -1,7 +1,7 @@
 name: Deskpilot
 on: push
 jobs:
-  First-Job:
+   Build-Job:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
@@ -31,3 +31,18 @@ jobs:
           name: Deskpilot-build
           path: dist/
           retention-days: 7
+   
+   Deployment-Job:
+    needs: [Build-Job]
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: action/checkout@v4
+      - name: "Install Vercel"
+        run: npm install --global vercel
+      - name: deployment on Vercel
+        run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
+
+
+
+
