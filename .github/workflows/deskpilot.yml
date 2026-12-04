@@ -1,7 +1,7 @@
 name: Deskpilot
 on: push
 jobs:
-   Build-Job:
+   Build_Deploy-Job:
     runs-on: ubuntu-latest
     env:
       VERCEL_ORG_ID: "${{secrets.VERCEL_ORG_ID}}"
