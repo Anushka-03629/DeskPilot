@@ -47,7 +47,7 @@ jobs:
           retention-days: 7
       - name: "Install Vercel"
         run: npm install --global vercel
-      - name: deployment on Vercel
+      - name: deployment on Vercels
         run: vercel deploy dist --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
    
 
