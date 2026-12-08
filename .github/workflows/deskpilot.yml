@@ -15,11 +15,11 @@ jobs:
       - name: checkout
         uses: aws-actions/configure-aws-credentials@v6
         with:
-            aws_access_key_id: ${{secrets.aws_access_key_id}} 
-            aws_secret_access_key: ${{secrets.aws_secret_access_key}} 
-            aws-_region: ${{secrets.aws_region}} 
+            aws_access_key_id: ${{secrets.AWS_ACCESS_KEY_ID}} 
+            aws_secret_access_key: ${{secrets.AWS_SECRET_ACCESS_KEY}} 
+            aws-_region: ${{secrets.AWS_REGION}} 
       - name: upload in S3
-        run: aws s3 sync . s3://${{secrets.s3_bucket}} --delete
+        run: aws s3 sync . s3://${{secrets.s3_BUCKET}} --delete
 
       - name: Setup node
         uses: actions/setup-node@v4
