@@ -21,7 +21,7 @@ jobs:
       - name: upload in S3
         run: aws s3 sync . s3://${{secrets.s3_BUCKET}} --delete
 
-      - name: Setup node
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 24
