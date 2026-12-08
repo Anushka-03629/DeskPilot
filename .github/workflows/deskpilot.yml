@@ -3,13 +3,23 @@ on: push
 jobs:
    Build_Deploy-Job:
     runs-on: ubuntu-latest
+    
     env:
-      VERCEL_ORG_ID: "${{secrets.VERCEL_ORG_ID}}"
-      VERCEL_PROJECT_ID: "${{secrets.VERCEL_PROJECT_ID}}"
+        VERCEL_ORG_ID: "${{secrets.VERCEL_ORG_ID}}"
+        VERCEL_PROJECT_ID: "${{secrets.VERCEL_PROJECT_ID}}"
 
     steps:
       - name: checkout
         uses: actions/checkout@v4
+
+      - name: checkout
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+            aws_access_key_id: ${{secrets.aws_access_key_id}} 
+            aws_secret_access_key: ${{secrets.aws_secret_access_key}} 
+            aws-_region: ${{secrets.aws_region}} 
+      - name: upload in S3
+        run: aws s3 sync . s3://${{secrets.s3_bucket}} --delete
 
       - name: Setup node
         uses: actions/setup-node@v4
